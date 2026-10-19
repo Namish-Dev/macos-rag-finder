@@ -4,6 +4,11 @@ import FilePreviewPage from './FilePreviewPage';
 import ChatWidget from './ChatWidget';
 import { apiFetch } from './api';
 import {
+  getFolderIconSrc,
+  syncFolderIcons,
+  getNextFolderIconPreview
+} from './pokemonFolders';
+import {
   Folder,
   FileText,
   ChevronRight,
@@ -70,6 +75,7 @@ export default function App() {
 
   // Translate the backend's flat folder list into the Finder UI's tree shape
   useEffect(() => {
+    syncFolderIcons(folders);
     setFileSystem((prev) => ({
       ...prev,
       children: folders.map((folder) => ({
@@ -360,7 +366,12 @@ export default function App() {
                   fetchFiles(folder.id);
                 }}
               >
-                <Folder size={16} color="#3b82f6" fill="#dbeafe" />
+                <img
+                  src={getFolderIconSrc(folder.id)}
+                  alt=""
+                  className="pokemon-folder-icon-sidebar"
+                  draggable={false}
+                />
                 <span>{folder.name}</span>
               </div>
             );
@@ -435,7 +446,13 @@ export default function App() {
                   title="Create a new folder"
                 >
                   <div className="icon-box">
-                    <Folder size={52} color="#3b82f6" strokeDasharray="3 3" strokeWidth={1.5} fill="none" />
+                    <img
+                      src={getNextFolderIconPreview()}
+                      alt="New Folder"
+                      className="pokemon-folder-icon"
+                      style={{ opacity: 0.65 }}
+                      draggable={false}
+                    />
                     <div className="badge-plus-mac">
                       <Plus size={12} strokeWidth={3} />
                     </div>
@@ -484,7 +501,12 @@ export default function App() {
                   >
                     <div className="icon-box">
                       {item.type === 'folder' ? (
-                        <Folder size={52} color="#3b82f6" fill="#dbeafe" strokeWidth={1} />
+                        <img
+                          src={getFolderIconSrc(item.id)}
+                          alt={item.name}
+                          className="pokemon-folder-icon"
+                          draggable={false}
+                        />
                       ) : (
                         <FileText size={52} color="#64748b" fill="#f1f5f9" strokeWidth={1} />
                       )}
@@ -526,7 +548,11 @@ export default function App() {
         <div className="mac-modal-overlay" onClick={() => setIsFolderModalOpen(false)}>
           <div className="mac-modal-box" onClick={(e) => e.stopPropagation()}>
             <div className="mac-modal-title">
-              <FolderPlus size={18} color="#3b82f6" />
+              <img
+                src={getNextFolderIconPreview()}
+                alt=""
+                style={{ width: 20, height: 20, objectFit: 'contain' }}
+              />
               <span>New Folder</span>
             </div>
 

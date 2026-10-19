@@ -1,0 +1,235 @@
+.macos-lockscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url('./assets/login-bg.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  z-index: 99999;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+}
+
+.macos-login-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: -20px;
+}
+
+/* Avatar circular frame with vivid blue ring as in reference */
+.macos-avatar-frame {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  padding: 0;
+  box-sizing: border-box;
+  border: 2.5px solid #0084ff;
+  box-shadow:
+    0 0 12px rgba(0, 132, 255, 0.45),
+    0 8px 24px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: #000;
+}
+
+.macos-avatar-frame:hover {
+  transform: scale(1.02);
+  box-shadow:
+    0 0 16px rgba(0, 132, 255, 0.6),
+    0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+.macos-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+/* Glass Password Input Box - Exact macOS frosted glass replica */
+.macos-glass-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 236px;
+  height: 33px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.2),
+    0 8px 25px rgba(0, 0, 0, 0.12);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.macos-glass-input-wrapper:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.35) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    0 10px 30px rgba(0, 0, 0, 0.16);
+}
+
+.macos-glass-input-wrapper.focused {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.38) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.95),
+    0 0 0 2px rgba(255, 255, 255, 0.3),
+    0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.macos-glass-input {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0 32px 0 16px;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.macos-glass-input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+.macos-glass-input:disabled {
+  opacity: 0.7;
+}
+
+/* Arrow submit button - invisible when empty unless typing/hover, matching reference */
+.macos-submit-btn {
+  position: absolute;
+  right: 4px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.macos-submit-btn.visible {
+  opacity: 0.9;
+  pointer-events: auto;
+}
+
+.macos-submit-btn:hover:not(:disabled) {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.75);
+  color: #1d1d1f;
+  transform: scale(1.06);
+}
+
+.macos-submit-btn:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* Spinner inside button */
+.macos-login-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: macosSpin 0.75s linear infinite;
+}
+
+@keyframes macosSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* macOS Shake animation on wrong password */
+.macos-shake {
+  animation: macosShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes macosShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  15%, 45%, 75% {
+    transform: translateX(-7px);
+  }
+  30%, 60%, 90% {
+    transform: translateX(7px);
+  }
+}
+
+/* Error badge */
+.macos-error-badge {
+  margin-top: 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #ffffff;
+  background: rgba(235, 60, 60, 0.65);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 3px 12px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
