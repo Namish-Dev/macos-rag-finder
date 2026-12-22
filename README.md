@@ -1,4 +1,19 @@
-# macos-rag-finder
+# Document search and Q&A · React and FastAPI
+
+This is the full-stack evolution of [Notebook RAG](https://github.com/Namish-Dev/Notebook_RAG). I used AI assistance to move from a Streamlit prototype to a separate React interface and FastAPI backend. The original project explains the retrieval pipeline. This version adds a file browser, folder-scoped chat and persistent conversations.
+
+```mermaid
+flowchart TD
+  A[React file browser and chat] --> B[FastAPI]
+  B --> C[Text extraction and chunking]
+  C --> D[SQLite]
+  C --> E[Qdrant]
+  B --> F[Folder-scoped retrieval]
+  D --> F
+  E --> F
+  F --> G[Cohere reranking]
+  G --> H[Answer and chat history]
+```
 
 **Chat with your own notes.** Upload PDFs, images of handwritten notes, or text files into folders, then ask questions in plain English. The app finds the relevant parts of *your* notes and answers using only them.
 
